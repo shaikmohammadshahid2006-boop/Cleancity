@@ -85,6 +85,17 @@ test('Clean City End-to-End Security, Privacy, Workflow & Real-Time Messaging Su
   const adminAfterReseed = await User.findOne({ email: process.env.ADMIN_EMAIL });
   assert.equal(adminAfterReseed.name, 'Custom Admin Name');
 
+  // 1b. CORS preflight & production Vercel origin allowed
+  const corsRes = await request(httpServer)
+    .options('/api/health')
+    .set('Origin', 'https://cleancity-frontend-vert.vercel.app')
+    .set('Access-Control-Request-Method', 'GET');
+  assert.equal(corsRes.status, 204);
+  assert.equal(
+    corsRes.headers['access-control-allow-origin'],
+    'https://cleancity-frontend-vert.vercel.app'
+  );
+
   // 2. Unauthenticated API requests rejected
   const unauthRes = await request(httpServer).get('/api/complaints');
   assert.equal(unauthRes.status, 401);

@@ -55,7 +55,7 @@ async function uploadImageBuffer(file, folder = 'cleancity/complaints') {
     });
   }
 
-  if (env.nodeEnv === 'production' && !isCloudinaryConfigured()) {
+  if (env.nodeEnv === 'production' && env.storageDriver !== 'local' && !isCloudinaryConfigured()) {
     throw new AppError(
       'Persistent cloud storage (Cloudinary) must be configured in production.',
       500

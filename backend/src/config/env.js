@@ -3,12 +3,18 @@ const path = require('path');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:5173',
+  'https://cleancity-frontend-vert.vercel.app',
+];
+
 const parseAllowedOrigins = (raw) => {
-  if (!raw) return ['http://localhost:5173'];
-  return raw
+  const configured = (raw || '')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+
+  return Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured]));
 };
 
 const env = {
