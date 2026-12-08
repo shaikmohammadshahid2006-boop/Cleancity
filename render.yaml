@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: cleancity-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: DELAYED_TASK_HOURS
+        value: 48
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        value: shaikmohammadshahid2006@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: WORKER_ACCESS_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
